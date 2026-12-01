@@ -14,23 +14,8 @@
 <main class="container py-4">
     <div th:replace="~{fragments/layout :: alertas}"></div>
 
-    <!-- Recibo de la última venta (EARS-17) -->
-    <div class="cm-card cm-card-oro p-4 mb-4" th:if="${recibo}">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
-            <div>
-                <h2 class="cm-titulo h4">Recibo</h2>
-                <ul class="mb-0 ps-3">
-                    <li th:each="linea : ${recibo}" th:text="${linea}">2 × Combo pareja</li>
-                </ul>
-            </div>
-            <div class="text-end">
-                <div class="small cm-muted">Total</div>
-                <div class="fw-bold fs-5" th:text="'$' + ${#numbers.formatDecimal(reciboTotal, 1, 'POINT', 0, 'COMMA')}">$60.000</div>
-                <div class="small cm-muted mt-1">Cambio</div>
-                <div class="cm-total" th:text="'$' + ${#numbers.formatDecimal(reciboCambio, 1, 'POINT', 0, 'COMMA')}">$0</div>
-            </div>
-        </div>
-    </div>
+    <!-- La factura de la última venta se abre en otra pestaña (/factura/{numero}) -->
+    <div th:replace="~{fragments/factura :: aviso(${facturaNumero})}"></div>
 
     <div class="row g-4">
         <!-- Productos y combos -->

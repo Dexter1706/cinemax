@@ -119,13 +119,8 @@ public class ConfiteriaController {
         Usuario cajero = (Usuario) session.getAttribute("usuario");
         try {
             VentaConfiteria venta = confiteriaService.finalizarVenta(carrito, cajero);
-            List<String> recibo = venta.getDetalles().stream()
-                    .map(d -> d.getCantidad() + " × " + d.getProducto().getNombre())
-                    .toList();
             session.removeAttribute(CARRITO);
-            ra.addFlashAttribute("recibo", recibo);
-            ra.addFlashAttribute("reciboTotal", venta.getTotal());
-            ra.addFlashAttribute("reciboCambio", valorRecibido.subtract(venta.getTotal()));
+            ra.addFlashAttribute("facturaNumero", Factura.guardar(session, Factura.deConfiteria(venta, cajero, valorRecibido)));
             ra.addFlashAttribute("ok", "Venta #" + venta.getId() + " registrada.");
         } catch (IllegalStateException | IllegalArgumentException e) {
             ra.addFlashAttribute("error", e.getMessage() + " La venta no se registró.");

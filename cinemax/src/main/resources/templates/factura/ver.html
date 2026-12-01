@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Factura ' + ${factura.numero})}"></head>
+<body class="cm-factura-pagina">
+
+<main class="container py-4">
+    <div class="cm-factura-barra cm-no-imprimir">
+        <span class="cm-factura-barra-marca">CINE<span>MAX</span></span>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-cm-oro" onclick="window.print()">🖨 Imprimir</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="window.close()">Cerrar pestaña</button>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/factura :: factura(${factura})}"></div>
+</main>
+
+</body>
+</html>

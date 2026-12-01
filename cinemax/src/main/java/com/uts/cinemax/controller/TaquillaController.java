@@ -76,9 +76,7 @@ public class TaquillaController {
         Usuario taquillero = (Usuario) session.getAttribute("usuario");
         try {
             List<Boleta> boletas = boletaService.vender(funcionId, sillaIds, null, taquillero);
-            ra.addFlashAttribute("vendidas", boletas);
-            ra.addFlashAttribute("total", total);
-            ra.addFlashAttribute("cambio", valorRecibido.subtract(total));
+            ra.addFlashAttribute("facturaNumero", Factura.guardar(session, Factura.deBoletas(boletas, taquillero, "Efectivo", valorRecibido)));
             ra.addFlashAttribute("ok", "Venta registrada.");
         } catch (IllegalStateException | IllegalArgumentException e) {
             ra.addFlashAttribute("error", e.getMessage());

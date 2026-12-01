@@ -14,24 +14,8 @@
 <main class="container py-4">
     <div th:replace="~{fragments/layout :: alertas}"></div>
 
-    <!-- Boletas recién vendidas y cambio (EARS-15) -->
-    <div class="cm-card cm-card-oro p-4 mb-4" th:if="${vendidas}">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
-            <h2 class="cm-titulo h4 mb-0">Venta registrada</h2>
-            <div class="text-end">
-                <div class="small cm-muted">Cambio</div>
-                <div class="cm-total" th:text="'$' + ${#numbers.formatDecimal(cambio, 1, 'POINT', 0, 'COMMA')}">$8.000</div>
-            </div>
-        </div>
-        <div class="row g-2">
-            <div class="col-sm-6 col-lg-3" th:each="b : ${vendidas}">
-                <div class="border rounded-3 p-2 text-center">
-                    <div class="cm-ticket-silla fs-2" th:text="${b.silla.fila + b.silla.numero}">C5</div>
-                    <div class="cm-codigo" th:text="${b.codigo}">CMX-1A2B3C4D</div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- La factura de la última venta se abre en otra pestaña (/factura/{numero}) -->
+    <div th:replace="~{fragments/factura :: aviso(${facturaNumero})}"></div>
 
     <div class="row g-4">
         <!-- Paso 1: funciones del día -->

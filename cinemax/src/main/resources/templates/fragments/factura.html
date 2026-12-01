@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Factura con forma de tiquete impreso. Uso: th:replace="~{fragments/factura :: factura(${factura})}" -->
+<div th:fragment="factura(f)" class="cm-factura-zona">
+    <div class="cm-factura-sombra">
+    <div class="cm-factura" id="cm-factura">
+        <div class="cm-factura-marca">CINE<span>MAX</span></div>
+        <div class="cm-factura-centro">Sistema web de gestión de cine</div>
+        <div class="cm-factura-centro cm-factura-tipo" th:text="'*** ' + ${f.tipo} + ' ***'">*** CONFITERÍA ***</div>
+
+        <div class="cm-factura-linea"></div>
+        <div class="cm-factura-fila"><span>Factura N.º</span><strong th:text="${f.numero}">C-000001</strong></div>
+        <div class="cm-factura-fila"><span>Fecha</span><span th:text="${f.fecha}">01/12/2026 14:20</span></div>
+        <div class="cm-factura-fila"><span>Atendió</span><span th:text="${f.atendio}">Carlos Cajero</span></div>
+        <div class="cm-factura-fila"><span>Pago</span><span th:text="${f.pago}">Efectivo</span></div>
+
+        <div class="cm-factura-linea"></div>
+        <div class="cm-factura-fila cm-factura-cabecera"><span>CANT  DESCRIPCIÓN</span><span>VALOR</span></div>
+        <th:block th:each="l : ${f.lineas}">
+            <div class="cm-factura-fila">
+                <span th:text="${l.cantidad} + ' × ' + ${l.descripcion}">2 × Combo pareja</span>
+                <span th:text="'$' + ${#numbers.formatDecimal(l.subtotal, 1, 'POINT', 0, 'COMMA')}">$60.000</span>
+            </div>
+            <div class="cm-factura-unitario"
+                 th:text="'   c/u $' + ${#numbers.formatDecimal(l.unitario, 1, 'POINT', 0, 'COMMA')}">c/u $30.000</div>
+        </th:block>
+
+        <th:block th:unless="${#lists.isEmpty(f.detalles)}">
+            <div class="cm-factura-linea"></div>
+            <div th:each="d : ${f.detalles}" th:text="${d}">Sala: Sala 1</div>
+        </th:block>
+
+        <div class="cm-factura-linea"></div>
+        <div class="cm-factura-fila cm-factura-total">
+            <span>TOTAL</span>
+            <span th:text="'$' + ${#numbers.formatDecimal(f.total, 1, 'POINT', 0, 'COMMA')}">$60.000</span>
+        </div>
+        <div class="cm-factura-fila"><span>Recibido</span>
+            <span th:text="'$' + ${#numbers.formatDecimal(f.recibido, 1, 'POINT', 0, 'COMMA')}">$70.000</span></div>
+        <div class="cm-factura-fila"><span>Cambio</span>
+            <span th:text="'$' + ${#numbers.formatDecimal(f.cambio, 1, 'POINT', 0, 'COMMA')}">$10.000</span></div>
+
+        <!-- Códigos de las boletas (para el validador de ingreso) -->
+        <th:block th:unless="${#lists.isEmpty(f.codigos)}">
+            <div class="cm-factura-linea"></div>
+            <div class="cm-factura-centro">CÓDIGOS DE INGRESO</div>
+            <div class="cm-factura-codigo" th:each="c : ${f.codigos}">
+                <div class="cm-factura-barras"></div>
+                <div th:text="${c}">C5 · CMX-1A2B3C4D</div>
+            </div>
+        </th:block>
+
+        <div class="cm-factura-linea"></div>
+        <div class="cm-factura-centro">¡Gracias por su compra!</div>
+        <div class="cm-factura-centro">Disfrute la función 🎬</div>
+        <div class="cm-factura-centro cm-factura-nota">Documento de demostración académica · UTS 2026</div>
+    </div>
+    </div>
+</div>
+
+<!-- Aviso en la pantalla de venta: abre la factura en otra pestaña.
+     Uso: th:replace="~{fragments/factura :: aviso(${facturaNumero})}" -->
+<div th:fragment="aviso(numero)" th:if="${numero}" class="cm-factura-aviso mb-4">
+    <span class="cm-factura-aviso-icono">🧾</span>
+    <div class="flex-grow-1">
+        <strong th:text="'Factura ' + ${numero}">Factura C-000001</strong>
+        <div class="small">Se abrió en otra pestaña. Si el navegador la bloqueó, ábrala con el botón.</div>
+    </div>
+    <a class="btn btn-cm-oro" id="cm-abrir-factura" target="_blank" rel="opener"
+       th:href="@{/factura/{n}(n=${numero})}">Abrir factura ↗</a>
+    <script>
+        // Intenta abrir la factura automáticamente en una pestaña nueva.
+        (function () {
+            var enlace = document.getElementById('cm-abrir-factura');
+            var clave = 'cm-factura-abierta-' + enlace.getAttribute('href');
+            try { if (sessionStorage.getItem(clave)) return; sessionStorage.setItem(clave, '1'); } catch (e) {}
+            window.open(enlace.href, '_blank');
+        })();
+    </script>
+</div>
+
+</body>
+</html>

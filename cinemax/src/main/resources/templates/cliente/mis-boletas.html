@@ -14,6 +14,9 @@
 <main class="container py-4">
     <div th:replace="~{fragments/layout :: alertas}"></div>
 
+    <!-- La factura de la última venta se abre en otra pestaña (/factura/{numero}) -->
+    <div th:replace="~{fragments/factura :: aviso(${facturaNumero})}"></div>
+
     <!-- EARS-16: solo las boletas del cliente en sesión -->
     <div class="cm-vacio" th:if="${#lists.isEmpty(boletas)}">
         <div class="cm-display fs-3">Aún no tiene boletas</div>

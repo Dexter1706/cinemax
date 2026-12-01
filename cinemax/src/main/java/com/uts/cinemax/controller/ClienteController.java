@@ -1,5 +1,6 @@
 package com.uts.cinemax.controller;
 
+import com.uts.cinemax.model.Boleta;
 import com.uts.cinemax.model.Funcion;
 import com.uts.cinemax.model.Silla;
 import com.uts.cinemax.model.Usuario;
@@ -61,7 +62,10 @@ public class ClienteController {
                           HttpSession session, RedirectAttributes ra) {
         Usuario cliente = (Usuario) session.getAttribute("usuario");
         try {
-            int cantidad = boletaService.vender(funcionId, sillaIds, cliente, null).size();
+            List<Boleta> boletas = boletaService.vender(funcionId, sillaIds, cliente, null);
+            int cantidad = boletas.size();
+            ra.addFlashAttribute("facturaNumero", Factura.guardar(session,
+                    Factura.deBoletas(boletas, cliente, "En línea (pago simulado)", null)));
             ra.addFlashAttribute("ok", "¡Compra realizada! " + cantidad
                     + (cantidad == 1 ? " boleta lista." : " boletas listas."));
             return "redirect:/cliente/mis-boletas";
