@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mapa de sillas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-4">
+    <h1 class="cm-titulo mb-1" th:text="'Mapa de sillas · ' + ${sala.nombre}">Mapa de sillas</h1>
+    <p class="text-muted" th:text="${#lists.size(sillas)} + ' sillas · capacidad ' + ${sala.capacidad}">40 sillas</p>
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <div class="card cm-card">
+        <div class="card-body text-center">
+            <div class="cm-pantalla">PANTALLA</div>
+            <div class="cm-mapa" th:style="'max-width:' + ${columnas * 52} + 'px; grid-template-columns: repeat(' + ${columnas} + ', 1fr)'">
+                <div class="cm-silla" th:each="s : ${sillas}" th:text="${s.fila + s.numero}">A1</div>
+            </div>
+        </div>
+    </div>
+
+    <a class="btn btn-outline-cm mt-3" th:href="@{/admin/salas}">Volver a salas</a>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Funciones')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-4">
+    <h1 class="cm-titulo mb-4">Funciones</h1>
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- HU-08 / EARS-10: programar función sin cruces en la misma sala -->
+    <div class="cm-card cm-card-oro p-4 mb-4">
+        <h2 class="h6 fw-bold mb-3">Programar función</h2>
+        <form class="row g-2 align-items-end" th:action="@{/gerente/funciones}" method="post">
+            <div class="col-md-3">
+                <label class="form-label" for="peliculaId">Película</label>
+                <select class="form-select" id="peliculaId" name="peliculaId" required>
+                    <option th:each="p : ${peliculas}" th:value="${p.id}" th:text="${p.titulo}">Película</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="salaId">Sala</label>
+                <select class="form-select" id="salaId" name="salaId" required>
+                    <option th:each="s : ${salas}" th:value="${s.id}"
+                            th:text="${s.nombre} + ' (' + ${sillasPorSala[s.id]} + ' sillas)'">Sala 1</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="fechaHora">Fecha y hora</label>
+                <input class="form-control" type="datetime-local" id="fechaHora" name="fechaHora" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="precio">Precio</label>
+                <input class="form-control" type="number" id="precio" name="precio" min="0" step="500" value="16000" required>
+            </div>
+            <div class="col-md-1 d-grid">
+                <button class="btn btn-cm" type="submit">Crear</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="cm-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table cm-tabla align-middle">
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Película</th>
+                    <th>Sala</th>
+                    <th class="text-end">Precio</th>
+                    <th class="text-end">Vendidas</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(funciones)}">
+                    <td colspan="6" class="text-center cm-muted py-4">No hay funciones programadas desde hoy.</td>
+                </tr>
+                <tr th:each="f : ${funciones}" th:classappend="${f.fechaHora.isBefore(ahora)} ? 'opacity-50'">
+                    <td th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy')}">24/11/2026</td>
+                    <td class="fw-bold" th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">19:00</td>
+                    <td th:text="${f.pelicula.titulo}">Película</td>
+                    <td th:text="${f.sala.nombre}">Sala 1</td>
+                    <td class="text-end" th:text="'$' + ${#numbers.formatDecimal(f.precio, 1, 'POINT', 0, 'COMMA')}">$16.000</td>
+                    <td class="text-end" th:text="${vendidas[f.id]} + ' / ' + ${sillasPorSala[f.sala.id]}">0 / 40</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

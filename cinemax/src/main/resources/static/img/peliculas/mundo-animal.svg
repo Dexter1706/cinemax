@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Mundo animal">
+<title>Mundo animal</title>
+<defs>
+  <linearGradient id="f3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#B3121F"/>
+  </linearGradient>
+  <radialGradient id="g3" cx="50%" cy="38%" r="55%">
+    <stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="200" height="300" fill="url(#f3)"/>
+<rect width="200" height="300" fill="url(#g3)"/>
+<circle cx="100" cy="128" r="80" fill="#FFD27F" opacity=".55"/><circle cx="152.0" cy="128.0" r="18" fill="#C45A00"/><circle cx="145.0" cy="154.0" r="18" fill="#E07A00"/><circle cx="126.0" cy="173.0" r="18" fill="#C45A00"/><circle cx="100.0" cy="180.0" r="18" fill="#E07A00"/><circle cx="74.0" cy="173.0" r="18" fill="#C45A00"/><circle cx="55.0" cy="154.0" r="18" fill="#E07A00"/><circle cx="48.0" cy="128.0" r="18" fill="#C45A00"/><circle cx="55.0" cy="102.0" r="18" fill="#E07A00"/><circle cx="74.0" cy="83.0" r="18" fill="#C45A00"/><circle cx="100.0" cy="76.0" r="18" fill="#E07A00"/><circle cx="126.0" cy="83.0" r="18" fill="#C45A00"/><circle cx="145.0" cy="102.0" r="18" fill="#E07A00"/>
+<circle cx="100" cy="128" r="52" fill="#E07A00"/>
+<circle cx="100" cy="132" r="38" fill="#FFC46B"/>
+<circle cx="70" cy="98" r="10" fill="#FFC46B" stroke="#C45A00" stroke-width="3"/>
+<circle cx="130" cy="98" r="10" fill="#FFC46B" stroke="#C45A00" stroke-width="3"/>
+<ellipse cx="86" cy="124" rx="6" ry="8" fill="#0B0B0D"/>
+<ellipse cx="114" cy="124" rx="6" ry="8" fill="#0B0B0D"/>
+<circle cx="88" cy="121" r="2" fill="#FFF"/>
+<circle cx="116" cy="121" r="2" fill="#FFF"/>
+<ellipse cx="100" cy="144" rx="20" ry="14" fill="#FFE2B0"/>
+<path d="M93,136 L107,136 L100,144 Z" fill="#5E0A11"/>
+<path d="M100,144 v6 M100,150 q-7,6 -12,0 M100,150 q7,6 12,0" stroke="#5E0A11" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M0,250 Q50,226 100,246 Q150,226 200,246 L200,300 L0,300 Z" fill="#7A1A10"/>
+</svg>

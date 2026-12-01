@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Animación">
+<title>Animación</title>
+<defs>
+  <linearGradient id="f8" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#B3121F"/>
+  </linearGradient>
+  <radialGradient id="g8" cx="50%" cy="38%" r="55%">
+    <stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="200" height="300" fill="url(#f8)"/>
+<rect width="200" height="300" fill="url(#g8)"/>
+<polygon points="100.0,55.0 117.3,101.2 166.6,103.4 128.0,134.1 141.1,181.6 100.0,154.4 58.9,181.6 72.0,134.1 33.4,103.4 82.7,101.2" fill="#D4AF37"/><polygon points="100.0,75.0 112.3,108.0 147.6,109.5 120.0,131.5 129.4,165.5 100.0,146.0 70.6,165.5 80.0,131.5 52.4,109.5 87.7,108.0" fill="#FFF3D6"/><polygon points="30.0,41.0 32.2,46.9 38.6,47.2 33.6,51.2 35.3,57.3 30.0,53.8 24.7,57.3 26.4,51.2 21.4,47.2 27.8,46.9" fill="#FFFFFF"/><polygon points="170.0,61.0 172.2,66.9 178.6,67.2 173.6,71.2 175.3,77.3 170.0,73.8 164.7,77.3 166.4,71.2 161.4,67.2 167.8,66.9" fill="#FFFFFF"/><polygon points="40.0,201.0 42.2,206.9 48.6,207.2 43.6,211.2 45.3,217.3 40.0,213.8 34.7,217.3 36.4,211.2 31.4,207.2 37.8,206.9" fill="#FFFFFF"/><polygon points="165.0,206.0 167.2,211.9 173.6,212.2 168.6,216.2 170.3,222.3 165.0,218.8 159.7,222.3 161.4,216.2 156.4,212.2 162.8,211.9" fill="#FFFFFF"/>
+</svg>

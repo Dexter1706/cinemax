@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis boletas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<header class="cm-hero">
+    <div class="container">
+        <h1>MIS <span>BOLETAS</span></h1>
+        <p>Presente el código en la entrada de la sala.</p>
+    </div>
+</header>
+
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- EARS-16: solo las boletas del cliente en sesión -->
+    <div class="cm-vacio" th:if="${#lists.isEmpty(boletas)}">
+        <div class="cm-display fs-3">Aún no tiene boletas</div>
+        <a class="btn btn-cm mt-2" th:href="@{/cartelera}">Ver la cartelera</a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6" th:each="b : ${boletas}">
+            <div class="cm-ticket">
+                <div class="cm-ticket-cuerpo">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h3 th:text="${b.funcion.pelicula.titulo}">Título</h3>
+                        <span th:class="'cm-estado cm-estado-' + ${b.estado}" th:text="${b.estado}">PAGADA</span>
+                    </div>
+                    <div class="cm-meta mb-2">
+                        <span th:text="${b.funcion.sala.nombre}">Sala 1</span>
+                        <span th:text="${#temporals.format(b.funcion.fechaHora, 'dd/MM/yyyy')}">24/11/2026</span>
+                        <span th:text="${#temporals.format(b.funcion.fechaHora, 'HH:mm')}">19:00</span>
+                    </div>
+                    <div class="small cm-muted">Código</div>
+                    <div class="cm-codigo" th:text="${b.codigo}">CMX-1A2B3C4D</div>
+                </div>
+                <div class="cm-ticket-talon">
+                    <div class="small cm-muted">SILLA</div>
+                    <div class="cm-ticket-silla" th:text="${b.silla.fila + b.silla.numero}">C5</div>
+                    <div class="small" th:text="'$' + ${#numbers.formatDecimal(b.funcion.precio, 1, 'POINT', 0, 'COMMA')}">$16.000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

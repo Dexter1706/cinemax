@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Películas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-4">
+    <h1 class="cm-titulo mb-4">Películas</h1>
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <div class="row g-4">
+        <!-- HU-07 / EARS-09: registrar película -->
+        <div class="col-lg-4">
+            <div class="cm-card cm-card-oro p-4">
+                <h2 class="h6 fw-bold mb-3">Nueva película</h2>
+                <form th:action="@{/gerente/peliculas}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label" for="titulo">Título</label>
+                        <input class="form-control" id="titulo" name="titulo" maxlength="150" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="genero">Género</label>
+                        <input class="form-control" id="genero" name="genero" maxlength="50" placeholder="Acción, Comedia…">
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label" for="duracionMin">Duración (min)</label>
+                            <input class="form-control" type="number" id="duracionMin" name="duracionMin" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="clasificacion">Clasificación</label>
+                            <select class="form-select" id="clasificacion" name="clasificacion">
+                                <option th:each="c : ${clasificaciones}" th:value="${c}" th:text="${c}">TP</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="posterUrl">URL del póster (opcional)</label>
+                        <input class="form-control" id="posterUrl" name="posterUrl" maxlength="255" placeholder="https://…">
+                        <div class="form-text">Sin URL se usa un póster ilustrado según el género.</div>
+                    </div>
+                    <button class="btn btn-cm w-100" type="submit">Registrar película</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="row g-3">
+                <div class="col-6 col-md-4" th:each="p : ${peliculas}">
+                    <div th:class="'cm-poster cm-poster-' + ${p.id % 5}"
+                         th:with="real=${p.posterUrl != null and (p.posterUrl.startsWith('http://') or p.posterUrl.startsWith('https://'))}">
+                        <span class="cm-clasif" th:text="${p.clasificacion ?: 'TP'}">TP</span>
+                        <img th:src="@{${posters[p.id]}}" th:alt="'Póster de ' + ${p.titulo}" loading="lazy">
+                        <span class="cm-poster-titulo" th:unless="${real}" th:text="${p.titulo}">Título</span>
+                    </div>
+                    <div class="small mt-1 cm-muted" th:text="${(p.genero ?: 'Sin género') + ' · ' + p.duracionMin + ' min'}">Acción · 118 min</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

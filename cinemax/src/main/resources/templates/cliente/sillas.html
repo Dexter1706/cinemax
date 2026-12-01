@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Elegir sillas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<header class="cm-hero">
+    <div class="container">
+        <h1 th:text="${funcion.pelicula.titulo}">Título</h1>
+        <p th:text="${funcion.sala.nombre} + ' · ' + ${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy')} + ' · ' + ${#temporals.format(funcion.fechaHora, 'HH:mm')}">
+            Sala 1 · 24/11/2026 · 19:00</p>
+    </div>
+</header>
+
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- HU-10: el cliente elige sillas y confirma la compra (EARS-12, 13 y 14) -->
+    <form th:action="@{/cliente/comprar}" method="post" th:attr="data-precio=${funcion.precio}">
+        <input type="hidden" name="funcionId" th:value="${funcion.id}">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="cm-card p-4">
+                    <h2 class="cm-titulo h4 mb-4">Elija sus sillas</h2>
+                    <div th:if="${#lists.isEmpty(sillas)}" class="cm-vacio">La sala aún no tiene sillas generadas.</div>
+                    <div th:unless="${#lists.isEmpty(sillas)}">
+                        <div th:replace="~{fragments/layout :: mapa(${sillas}, ${ocupadas}, ${columnas})}"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <aside class="cm-card cm-card-oro p-4 cm-resumen">
+                    <h2 class="cm-titulo h5">Resumen</h2>
+                    <dl class="mb-3">
+                        <dt class="small cm-muted">Sillas</dt>
+                        <dd id="cm-seleccion" class="fw-bold">Ninguna</dd>
+                        <dt class="small cm-muted">Precio por boleta</dt>
+                        <dd th:text="'$' + ${#numbers.formatDecimal(funcion.precio, 1, 'POINT', 0, 'COMMA')}">$16.000</dd>
+                    </dl>
+                    <div class="small cm-muted">Total</div>
+                    <div id="cm-total" class="cm-total mb-3">$0</div>
+                    <button class="btn btn-cm w-100 py-2" type="submit">Confirmar compra</button>
+                    <p class="small cm-muted mt-2 mb-0">El pago se simula (sin pasarela real).</p>
+                </aside>
+            </div>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

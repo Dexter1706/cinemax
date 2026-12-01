@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Validar ingreso')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<header class="cm-hero">
+    <div class="container">
+        <h1>VALIDAR <span>INGRESO</span></h1>
+        <p>Ingrese o escanee el código de la boleta.</p>
+    </div>
+</header>
+
+<main class="container py-4" style="max-width: 760px">
+    <!-- Resultado de la validación (EARS-21) -->
+    <div class="cm-validacion cm-validacion-ok mb-4" th:if="${ingreso}">
+        <div class="cm-validacion-icono">✓</div>
+        <div th:text="${ingreso}">Ingreso permitido</div>
+    </div>
+    <div class="cm-validacion cm-validacion-no mb-4" th:if="${error}">
+        <div class="cm-validacion-icono">✕</div>
+        <div th:text="${error}">La boleta ya fue utilizada.</div>
+    </div>
+
+    <!-- Paso 1 del SSD 11: consultar el código (EARS-20) -->
+    <form class="cm-card cm-card-oro p-4 mb-4" th:action="@{/acceso/consultar}" method="post">
+        <label class="form-label" for="codigo">Código de la boleta</label>
+        <div class="d-flex gap-2">
+            <input class="form-control form-control-lg cm-codigo text-uppercase" id="codigo" name="codigo"
+                   placeholder="CMX-XXXXXXXX" maxlength="20" th:value="${codigo}" required autofocus autocomplete="off">
+            <button class="btn btn-cm px-4" type="submit">Consultar</button>
+        </div>
+    </form>
+
+    <!-- Datos de la boleta consultada -->
+    <div th:if="${boleta}" class="cm-ticket mb-3">
+        <div class="cm-ticket-cuerpo">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h3 th:text="${boleta.funcion.pelicula.titulo}">Título</h3>
+                <span th:class="'cm-estado cm-estado-' + ${boleta.estado}" th:text="${boleta.estado}">PAGADA</span>
+            </div>
+            <div class="cm-meta mb-2">
+                <span th:text="${boleta.funcion.sala.nombre}">Sala 1</span>
+                <span th:text="${#temporals.format(boleta.funcion.fechaHora, 'dd/MM/yyyy')}">24/11/2026</span>
+                <span th:text="${#temporals.format(boleta.funcion.fechaHora, 'HH:mm')}">19:00</span>
+            </div>
+            <div class="cm-codigo" th:text="${boleta.codigo}">CMX-1A2B3C4D</div>
+            <div class="small text-warning fw-bold mt-2" th:unless="${esDeHoy}">
+                Atención: esta boleta es para otro día.
+            </div>
+        </div>
+        <div class="cm-ticket-talon">
+            <div class="small cm-muted">SILLA</div>
+            <div class="cm-ticket-silla" th:text="${boleta.silla.fila + boleta.silla.numero}">C5</div>
+        </div>
+    </div>
+
+    <!-- Paso 2 del SSD 11: marcar como usada -->
+    <form th:if="${boleta != null and boleta.estado.name() == 'PAGADA'}" th:action="@{/acceso/validar}" method="post">
+        <input type="hidden" name="codigo" th:value="${boleta.codigo}">
+        <button class="btn btn-cm-oro btn-lg w-100" type="submit">Permitir ingreso</button>
+    </form>
+    <div th:if="${boleta != null and boleta.estado.name() == 'USADA'}" class="cm-validacion cm-validacion-no">
+        <div class="cm-validacion-icono">✕</div>
+        <div>La boleta ya fue utilizada. No se permite el ingreso.</div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

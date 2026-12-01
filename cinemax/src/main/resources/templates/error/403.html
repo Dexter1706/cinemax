@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso denegado')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-5 text-center">
+    <h1 class="display-1 cm-titulo cm-display">403</h1>
+    <p class="lead">Acceso denegado: esta página no corresponde a su rol.</p>
+    <a class="btn btn-cm" th:href="@{/panel}">Volver a mi panel</a>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reportes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <h1 class="cm-titulo mb-0">Reportes</h1>
+        <!-- Rango de fechas (EARS-22) -->
+        <form class="d-flex flex-wrap gap-2 align-items-end" th:action="@{/gerente/reportes}" method="get">
+            <div>
+                <label class="form-label small mb-1" for="desde">Desde</label>
+                <input class="form-control form-control-sm" type="date" id="desde" name="desde" th:value="${desde}">
+            </div>
+            <div>
+                <label class="form-label small mb-1" for="hasta">Hasta</label>
+                <input class="form-control form-control-sm" type="date" id="hasta" name="hasta" th:value="${hasta}">
+            </div>
+            <button class="btn btn-sm btn-cm" type="submit">Consultar</button>
+        </form>
+    </div>
+
+    <!-- Indicadores -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="cm-card cm-kpi">
+                <div class="cm-kpi-etiqueta">Boletas vendidas</div>
+                <div class="cm-kpi-valor" th:text="${boletasVendidas}">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="cm-card cm-kpi">
+                <div class="cm-kpi-etiqueta">Ingresos por boletas</div>
+                <div class="cm-kpi-valor" th:text="'$' + ${#numbers.formatDecimal(ingresosBoletas, 1, 'POINT', 0, 'COMMA')}">$0</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="cm-card cm-kpi">
+                <div class="cm-kpi-etiqueta" th:text="'Confitería (' + ${ventasConfiteria} + ' ventas)'">Confitería</div>
+                <div class="cm-kpi-valor" th:text="'$' + ${#numbers.formatDecimal(ingresosConfiteria, 1, 'POINT', 0, 'COMMA')}">$0</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="cm-card cm-kpi cm-kpi-total">
+                <div class="cm-kpi-etiqueta">Total del periodo</div>
+                <div class="cm-kpi-valor" th:text="'$' + ${#numbers.formatDecimal(totalGeneral, 1, 'POINT', 0, 'COMMA')}">$0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Ventas y ocupación por función -->
+        <div class="col-lg-8">
+            <div class="cm-card overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table cm-tabla align-middle">
+                        <thead>
+                        <tr>
+                            <th>Función</th>
+                            <th>Sala</th>
+                            <th class="text-end">Boletas</th>
+                            <th class="text-end">Ingresos</th>
+                            <th style="min-width: 150px">Ocupación</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(funciones)}">
+                            <td colspan="5" class="text-center cm-muted py-4">No hay funciones en el periodo.</td>
+                        </tr>
+                        <tr th:each="f : ${funciones}">
+                            <td>
+                                <strong th:text="${f['titulo']}">Película</strong><br>
+                                <small class="cm-muted" th:text="${#temporals.format(f['fecha_hora'], 'dd/MM HH:mm')}">24/11 19:00</small>
+                            </td>
+                            <td th:text="${f['sala']}">Sala 1</td>
+                            <td class="text-end" th:text="${f['vendidas']} + ' / ' + ${f['sillas']}">0 / 40</td>
+                            <td class="text-end" th:text="'$' + ${#numbers.formatDecimal(f['ingresos'], 1, 'POINT', 0, 'COMMA')}">$0</td>
+                            <td>
+                                <div class="cm-barra">
+                                    <div class="cm-barra-relleno" th:style="'width:' + ${f['ocupacion']} + '%'"></div>
+                                </div>
+                                <small th:text="${f['ocupacion']} + '%'">0%</small>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos más vendidos -->
+        <div class="col-lg-4">
+            <div class="cm-card cm-card-oro p-4">
+                <h2 class="cm-titulo h5">Más vendidos en confitería</h2>
+                <p class="cm-muted small mb-0" th:if="${#lists.isEmpty(productos)}">Sin ventas de confitería en el periodo.</p>
+                <ol class="ps-3 mb-0" th:unless="${#lists.isEmpty(productos)}">
+                    <li class="mb-2" th:each="p : ${productos}">
+                        <strong th:text="${p['nombre']}">Combo pareja</strong><br>
+                        <small class="cm-muted"
+                               th:text="${p['unidades']} + ' unidades · $' + ${#numbers.formatDecimal(p['total'], 1, 'POINT', 0, 'COMMA')}">2 unidades</small>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

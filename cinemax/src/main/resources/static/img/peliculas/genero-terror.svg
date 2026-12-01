@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Terror">
+<title>Terror</title>
+<defs>
+  <linearGradient id="f7" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1A0306"/><stop offset="1" stop-color="#0B0B0D"/>
+  </linearGradient>
+  <radialGradient id="g7" cx="50%" cy="38%" r="55%">
+    <stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="200" height="300" fill="url(#f7)"/>
+<rect width="200" height="300" fill="url(#g7)"/>
+<circle cx="7.3" cy="23.5" r="1.0" fill="#FFFFFF" opacity="0.74"/><circle cx="31.4" cy="23.6" r="0.8" fill="#FFFFFF" opacity="0.78"/><circle cx="33.0" cy="127.2" r="1.3" fill="#FFFFFF" opacity="0.47"/><circle cx="106.8" cy="78.9" r="1.0" fill="#FFFFFF" opacity="0.90"/><circle cx="22.7" cy="8.4" r="1.5" fill="#FFFFFF" opacity="0.60"/><circle cx="42.7" cy="59.5" r="1.0" fill="#FFFFFF" opacity="0.88"/><circle cx="45.0" cy="40.8" r="1.2" fill="#FFFFFF" opacity="0.67"/><circle cx="186.2" cy="143.4" r="1.0" fill="#FFFFFF" opacity="0.50"/><circle cx="163.9" cy="168.2" r="0.6" fill="#FFFFFF" opacity="0.77"/><circle cx="170.0" cy="112.4" r="0.8" fill="#FFFFFF" opacity="0.80"/><circle cx="143.7" cy="37.0" r="1.2" fill="#FFFFFF" opacity="0.51"/><circle cx="12.9" cy="60.4" r="0.9" fill="#FFFFFF" opacity="0.60"/><circle cx="127.9" cy="143.0" r="1.6" fill="#FFFFFF" opacity="0.89"/><circle cx="193.8" cy="135.3" r="0.9" fill="#FFFFFF" opacity="0.49"/><circle cx="123.5" cy="95.1" r="1.3" fill="#FFFFFF" opacity="0.45"/><circle cx="41.6" cy="157.0" r="1.2" fill="#FFFFFF" opacity="0.75"/><circle cx="23.2" cy="70.9" r="1.5" fill="#FFFFFF" opacity="0.72"/><circle cx="193.4" cy="37.5" r="1.1" fill="#FFFFFF" opacity="0.80"/><circle cx="89.5" cy="135.2" r="1.2" fill="#FFFFFF" opacity="0.46"/><circle cx="23.8" cy="167.2" r="0.7" fill="#FFFFFF" opacity="0.50"/><circle cx="68.7" cy="122.7" r="1.5" fill="#FFFFFF" opacity="0.64"/><circle cx="99.6" cy="135.1" r="0.9" fill="#FFFFFF" opacity="0.59"/><circle cx="121.4" cy="110.0" r="0.6" fill="#FFFFFF" opacity="0.46"/><circle cx="31.2" cy="124.6" r="1.3" fill="#FFFFFF" opacity="0.89"/><circle cx="150.8" cy="47.0" r="1.4" fill="#FFFFFF" opacity="0.89"/><circle cx="71.3" cy="6.8" r="1.0" fill="#FFFFFF" opacity="0.54"/><circle cx="38.5" cy="12.4" r="0.7" fill="#FFFFFF" opacity="0.83"/><circle cx="14.5" cy="106.3" r="0.8" fill="#FFFFFF" opacity="0.50"/><circle cx="160.9" cy="54.3" r="0.8" fill="#FFFFFF" opacity="0.63"/><circle cx="137.0" cy="91.5" r="1.5" fill="#FFFFFF" opacity="0.60"/><circle cx="140" cy="80" r="36" fill="#FFF3D6"/><g fill="#0B0B0D">
+  <rect x="55" y="175" width="90" height="70"/>
+  <polygon points="45,177 100,127 155,177"/>
+  <rect x="118" y="117" width="12" height="35"/>
+  <rect x="30" y="200" width="30" height="45"/>
+  <polygon points="24,202 45,179 66,202"/>
+</g>
+<rect x="70" y="190" width="14" height="18" fill="#B3121F"/>
+<rect x="114" y="190" width="14" height="18" fill="#B3121F" opacity=".35"/>
+<circle cx="100" cy="160" r="7" fill="#B3121F"/>
+<rect x="93" y="219" width="14" height="26" fill="#B3121F" opacity=".55"/><path transform="translate(40,70) scale(0.9)" fill="#0B0B0D" d="M0,0 C4,-6 10,-6 14,-2 C16,-8 20,-8 22,-3 C24,-8 28,-8 30,-2 C34,-6 40,-6 44,0 C38,-2 34,2 30,6 C28,2 24,2 22,6 C20,2 16,2 14,6 C10,2 6,-2 0,0 Z"/><path d="M0,248 Q100,230 200,248 L200,300 L0,300 Z" fill="#0B0B0D"/>
+</svg>

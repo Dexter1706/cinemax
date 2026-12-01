@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registro')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="cm-acceso py-5">
+    <div class="container">
+    <div class="card cm-card cm-card-oro cm-login mx-auto">
+        <div class="card-body p-4">
+            <div class="cm-marca text-center mb-1">CINE<span>MAX</span></div>
+            <h1 class="h4 cm-titulo text-center mb-1">Crear cuenta de cliente</h1>
+            <p class="text-muted small text-center mb-4">Para comprar boletas en línea.</p>
+
+            <!-- EARS-05: el error se muestra en la misma vista -->
+            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+            <form th:action="@{/registro}" method="post">
+                <div class="mb-3">
+                    <label class="form-label" for="nombre">Nombre completo</label>
+                    <input class="form-control" type="text" id="nombre" name="nombre" th:value="${nombre}" maxlength="100" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="email">Correo electrónico</label>
+                    <input class="form-control" type="email" id="email" name="email" th:value="${email}" maxlength="120" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="password">Contraseña (mínimo 6 caracteres)</label>
+                    <input class="form-control" type="password" id="password" name="password" minlength="6" required>
+                </div>
+                <button class="btn btn-cm w-100" type="submit">Registrarme</button>
+            </form>
+
+            <p class="text-center small mt-3 mb-0">
+                ¿Ya tiene cuenta? <a th:href="@{/login}">Inicie sesión</a>
+            </p>
+        </div>
+    </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

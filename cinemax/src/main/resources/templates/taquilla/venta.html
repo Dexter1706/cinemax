@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Taquilla')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<header class="cm-hero">
+    <div class="container">
+        <h1>TAQUI<span>LLA</span></h1>
+        <p>Venta de boletas en el punto físico.</p>
+    </div>
+</header>
+
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- Boletas recién vendidas y cambio (EARS-15) -->
+    <div class="cm-card cm-card-oro p-4 mb-4" th:if="${vendidas}">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+            <h2 class="cm-titulo h4 mb-0">Venta registrada</h2>
+            <div class="text-end">
+                <div class="small cm-muted">Cambio</div>
+                <div class="cm-total" th:text="'$' + ${#numbers.formatDecimal(cambio, 1, 'POINT', 0, 'COMMA')}">$8.000</div>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div class="col-sm-6 col-lg-3" th:each="b : ${vendidas}">
+                <div class="border rounded-3 p-2 text-center">
+                    <div class="cm-ticket-silla fs-2" th:text="${b.silla.fila + b.silla.numero}">C5</div>
+                    <div class="cm-codigo" th:text="${b.codigo}">CMX-1A2B3C4D</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Paso 1: funciones del día -->
+        <div class="col-lg-4">
+            <div class="cm-card p-3">
+                <h2 class="cm-titulo h5">Funciones de hoy</h2>
+                <div class="cm-vacio py-4" th:if="${#lists.isEmpty(funcionesHoy)}">No hay funciones hoy.</div>
+                <div class="list-group list-group-flush">
+                    <a th:each="f : ${funcionesHoy}"
+                       th:with="pasada=${f.fechaHora.isBefore(ahora)}"
+                       th:href="${pasada} ? null : @{/taquilla(funcionId=${f.id})}"
+                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                       th:classappend="${(funcion != null and funcion.id == f.id) ? 'active' : ''} + ' ' + ${pasada ? 'disabled' : ''}">
+                        <span>
+                            <strong th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">19:00</strong>
+                            <span th:text="${f.pelicula.titulo}">Título</span>
+                        </span>
+                        <small th:text="${f.sala.nombre}">Sala 1</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 2: sillas, valor recibido y cambio -->
+        <div class="col-lg-8">
+            <div class="cm-vacio" th:if="${funcion == null}">
+                <div class="cm-display fs-3">Elija una función</div>
+                <p class="mb-0">Seleccione un horario de la lista para ver el mapa de sillas.</p>
+            </div>
+
+            <form th:if="${funcion != null}" th:action="@{/taquilla/vender}" method="post"
+                  th:attr="data-precio=${funcion.precio}">
+                <input type="hidden" name="funcionId" th:value="${funcion.id}">
+                <div class="cm-card p-4 mb-3">
+                    <h2 class="cm-titulo h4" th:text="${funcion.pelicula.titulo}">Título</h2>
+                    <p class="cm-meta">
+                        <span th:text="${funcion.sala.nombre}">Sala 1</span>
+                        <span th:text="${#temporals.format(funcion.fechaHora, 'HH:mm')}">19:00</span>
+                        <span th:text="'$' + ${#numbers.formatDecimal(funcion.precio, 1, 'POINT', 0, 'COMMA')} + ' por boleta'">$16.000</span>
+                    </p>
+                    <div th:replace="~{fragments/layout :: mapa(${sillas}, ${ocupadas}, ${columnas})}"></div>
+                </div>
+                <div class="cm-card cm-card-oro p-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <div class="small cm-muted">Sillas</div>
+                            <div id="cm-seleccion" class="fw-bold">Ninguna</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="small cm-muted">Total</div>
+                            <div id="cm-total" class="cm-total fs-2">$0</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="valorRecibido">Valor recibido</label>
+                            <input class="form-control" type="number" min="0" step="100"
+                                   id="valorRecibido" name="valorRecibido" required>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="small cm-muted">Cambio</div>
+                            <div id="cm-cambio" class="fw-bold fs-5">—</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-cm w-100 mt-3 py-2" type="submit">Vender boletas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

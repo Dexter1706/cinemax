@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Usuarios')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-4">
+    <h1 class="cm-titulo mb-4">Usuarios y roles</h1>
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- HU-04 / EARS-06: crear usuario con rol -->
+    <div class="card cm-card cm-card-oro mb-4">
+        <div class="card-body">
+            <h2 class="h6 mb-3">Nuevo usuario <span class="text-muted fw-normal">(contraseña temporal: cine123)</span></h2>
+            <form class="row g-2" th:action="@{/admin/usuarios}" method="post">
+                <div class="col-md-4">
+                    <input class="form-control" name="nombre" placeholder="Nombre completo" maxlength="100" required>
+                </div>
+                <div class="col-md-4">
+                    <input class="form-control" type="email" name="email" placeholder="Correo electrónico" maxlength="120" required>
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" name="rolId" required>
+                        <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}">ROL</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-cm" type="submit">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card cm-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table cm-tabla align-middle">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acción</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.nombre}">Nombre</td>
+                    <td th:text="${u.email}">correo</td>
+                    <td>
+                        <!-- Cambiar rol (SSD 3) -->
+                        <form class="d-flex gap-1" th:action="@{/admin/usuarios/{id}/rol(id=${u.id})}" method="post">
+                            <select class="form-select form-select-sm" name="rolId">
+                                <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"
+                                        th:selected="${r.id == u.rol.id}">ROL</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">Guardar</button>
+                        </form>
+                    </td>
+                    <td>
+                        <span class="badge bg-success" th:if="${u.activo}">Activo</span>
+                        <span class="badge bg-secondary" th:unless="${u.activo}">Inactivo</span>
+                    </td>
+                    <td class="text-end">
+                        <!-- HU-05 / EARS-07 -->
+                        <form th:if="${u.activo}" th:action="@{/admin/usuarios/{id}/desactivar(id=${u.id})}" method="post">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Desactivar</button>
+                        </form>
+                        <form th:unless="${u.activo}" th:action="@{/admin/usuarios/{id}/activar(id=${u.id})}" method="post">
+                            <button class="btn btn-sm btn-outline-success" type="submit">Activar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

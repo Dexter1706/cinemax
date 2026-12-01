@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Drama">
+<title>Drama</title>
+<defs>
+  <linearGradient id="f10" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3A0710"/><stop offset="1" stop-color="#0B0B0D"/>
+  </linearGradient>
+  <radialGradient id="g10" cx="50%" cy="38%" r="55%">
+    <stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="200" height="300" fill="url(#f10)"/>
+<rect width="200" height="300" fill="url(#g10)"/>
+<g>
+  <path d="M62,100 Q100,82 138,100 Q140,160 100,180 Q60,160 62,100 Z" fill="#FFF3D6" stroke="#0B0B0D" stroke-width="2"/>
+  <ellipse cx="84" cy="126" rx="8" ry="6" fill="#0B0B0D"/>
+  <ellipse cx="116" cy="126" rx="8" ry="6" fill="#0B0B0D"/>
+  <path d="M82,158 Q100,142 118,158" fill="#0B0B0D"/>
+  <path d="M76,110 q8,6 16,4 M108,114 q8,-2 16,-4" stroke="#0B0B0D" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g><path d="M114,128 q4,10 0,16 q-4,-6 0,-16" fill="#9AD0F5"/>
+</svg>

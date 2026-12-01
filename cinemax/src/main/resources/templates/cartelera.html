@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cartelera')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<!-- Telón con el título (EARS-11: cartelera pública) -->
+<header class="cm-hero">
+    <div class="container">
+        <h1>EN <span>CARTELERA</span></h1>
+        <p th:text="${fechaTexto}">Martes 24 de noviembre</p>
+    </div>
+</header>
+
+<main class="container py-4" th:with="rol=${session.usuario?.rol?.nombre}">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- Selector de los próximos 7 días -->
+    <nav class="cm-dias mb-4" aria-label="Día de la cartelera">
+        <a th:each="d : ${dias}" class="cm-dia" th:classappend="${d.activo} ? 'activo'"
+           th:href="@{/cartelera(fecha=${d.fecha})}">
+            <small th:text="${d.numero}">24 nov</small>
+            <strong th:text="${d.nombre}">Hoy</strong>
+        </a>
+    </nav>
+
+    <p class="small cm-muted mb-3" th:if="${rol == null}">
+        Elija un horario para comprar: le pediremos iniciar sesión o
+        <a th:href="@{/registro}">crear su cuenta</a>.
+    </p>
+
+    <div class="cm-vacio" th:if="${#lists.isEmpty(peliculas)}">
+        <div class="cm-display fs-3">Sin funciones este día</div>
+        <p class="mb-0">Pruebe con otra fecha del selector.</p>
+    </div>
+
+    <div class="d-grid gap-3">
+        <article class="cm-card cm-pelicula" th:each="item : ${peliculas}" th:with="p=${item.pelicula}">
+                        <!-- Póster: URL real si existe; si no, ilustración propia o del género -->
+            <div th:class="'cm-poster cm-poster-' + ${p.id % 5}"
+                 th:with="real=${p.posterUrl != null and (p.posterUrl.startsWith('http://') or p.posterUrl.startsWith('https://'))}">
+                <span class="cm-clasif" th:text="${p.clasificacion ?: 'TP'}">TP</span>
+                <img th:src="@{${posters[p.id]}}" th:alt="'Póster de ' + ${p.titulo}" loading="lazy">
+                <span class="cm-poster-titulo" th:unless="${real}" th:text="${p.titulo}">Título</span>
+            </div>
+
+            <div>
+                <h2 th:text="${p.titulo}">Título</h2>
+                <div class="cm-meta">
+                    <span th:if="${p.genero}" th:text="${p.genero}">Género</span>
+                    <span th:text="${p.duracionMin} + ' min'">120 min</span>
+                    <span th:text="'Clasificación ' + ${p.clasificacion ?: 'TP'}">TP</span>
+                </div>
+
+                <div class="cm-horarios">
+                    <th:block th:each="f : ${item.funciones}" th:with="pasada=${f.fechaHora.isBefore(ahora)}">
+                        <!-- Cliente: compra en línea -->
+                        <a th:if="${!pasada and rol == 'CLIENTE'}" class="cm-horario"
+                           th:href="@{/cliente/funciones/{id}/sillas(id=${f.id})}">
+                            <strong th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">19:00</strong>
+                            <small th:text="${f.sala.nombre} + ' · $' + ${#numbers.formatDecimal(f.precio, 1, 'POINT', 0, 'COMMA')}">Sala 1</small>
+                        </a>
+                        <!-- Taquillero: venta en el punto físico -->
+                        <a th:if="${!pasada and rol == 'TAQUILLERO'}" class="cm-horario"
+                           th:href="@{/taquilla(funcionId=${f.id})}">
+                            <strong th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">19:00</strong>
+                            <small th:text="${f.sala.nombre} + ' · vender'">Sala 1</small>
+                        </a>
+                        <!-- Visitante: primero inicia sesión -->
+                        <a th:if="${!pasada and rol == null}" class="cm-horario" th:href="@{/login}">
+                            <strong th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">19:00</strong>
+                            <small th:text="${f.sala.nombre} + ' · $' + ${#numbers.formatDecimal(f.precio, 1, 'POINT', 0, 'COMMA')}">Sala 1</small>
+                        </a>
+                        <!-- Otros roles o función que ya empezó: solo informativo -->
+                        <span th:if="${pasada or (rol != null and rol != 'CLIENTE' and rol != 'TAQUILLERO')}"
+                              class="cm-horario" th:classappend="${pasada} ? 'pasada'">
+                            <strong th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">19:00</strong>
+                            <small th:text="${f.sala.nombre}">Sala 1</small>
+                        </span>
+                    </th:block>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

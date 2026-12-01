@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Salas y sillas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="container py-4">
+    <h1 class="cm-titulo mb-4">Salas y sillas</h1>
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- HU-06: crear sala -->
+    <div class="card cm-card cm-card-oro mb-4">
+        <div class="card-body">
+            <h2 class="h6 mb-3">Nueva sala</h2>
+            <form class="row g-2" th:action="@{/admin/salas}" method="post">
+                <div class="col-md-6">
+                    <input class="form-control" name="nombre" placeholder="Nombre (ej. Sala 4)" maxlength="50" required>
+                </div>
+                <div class="col-md-4">
+                    <input class="form-control" type="number" name="capacidad" min="1" placeholder="Capacidad" required>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-cm" type="submit">Crear sala</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card cm-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table cm-tabla align-middle">
+                <thead>
+                <tr>
+                    <th>Sala</th>
+                    <th>Capacidad</th>
+                    <th>Sillas</th>
+                    <th>Generar sillas (EARS-08)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${salas}" th:with="total=${sillasPorSala[s.id]}">
+                    <td th:text="${s.nombre}">Sala</td>
+                    <td th:text="${s.capacidad}">40</td>
+                    <td>
+                        <a th:if="${total > 0}" th:href="@{/admin/salas/{id}/sillas(id=${s.id})}"
+                           th:text="${total} + ' (ver mapa)'">40</a>
+                        <span th:if="${total == 0}" class="text-muted">Sin sillas</span>
+                    </td>
+                    <td>
+                        <form th:if="${total == 0}" class="d-flex gap-1"
+                              th:action="@{/admin/salas/{id}/sillas(id=${s.id})}" method="post">
+                            <input class="form-control form-control-sm" type="number" name="filas" min="1" max="26" placeholder="Filas" required>
+                            <input class="form-control form-control-sm" type="number" name="sillasPorFila" min="1" placeholder="Sillas por fila" required>
+                            <button class="btn btn-sm btn-cm" type="submit">Generar</button>
+                        </form>
+                        <span th:if="${total > 0}" class="text-muted small">Ya generadas</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

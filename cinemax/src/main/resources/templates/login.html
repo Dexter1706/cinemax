@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="cm-acceso py-5">
+    <div class="container">
+    <div class="card cm-card cm-card-oro cm-login mx-auto">
+        <div class="card-body p-4">
+            <div class="cm-marca text-center mb-1">CINE<span>MAX</span></div>
+            <h1 class="h4 cm-titulo text-center mb-4">Iniciar sesión</h1>
+
+            <div class="alert alert-success" th:if="${param.registrado}">Cuenta creada. Ya puede iniciar sesión.</div>
+            <div class="alert alert-info" th:if="${param.logout}">Sesión cerrada.</div>
+            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label class="form-label" for="email">Correo electrónico</label>
+                    <input class="form-control" type="email" id="email" name="email" th:value="${email}" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="password">Contraseña</label>
+                    <input class="form-control" type="password" id="password" name="password" required>
+                </div>
+                <button class="btn btn-cm w-100" type="submit">Entrar</button>
+            </form>
+
+            <p class="text-center small mt-3 mb-0">
+                ¿No tiene cuenta? <a th:href="@{/registro}">Regístrese como cliente</a><br>
+                <a th:href="@{/cartelera}">Ver la cartelera sin iniciar sesión</a>
+            </p>
+        </div>
+    </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: pie}"></th:block>
+</body>
+</html>

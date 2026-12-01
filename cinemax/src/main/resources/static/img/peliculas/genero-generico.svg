@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Película">
+<title>Película</title>
+<defs>
+  <linearGradient id="f13" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#B3121F"/><stop offset="1" stop-color="#0B0B0D"/>
+  </linearGradient>
+  <radialGradient id="g13" cx="50%" cy="38%" r="55%">
+    <stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="200" height="300" fill="url(#f13)"/>
+<rect width="200" height="300" fill="url(#g13)"/>
+<circle cx="92" cy="112" r="48" fill="#D4AF37" stroke="#0B0B0D" stroke-width="3"/>
+<circle cx="118.0" cy="112.0" r="10" fill="#0B0B0D"/><circle cx="105.0" cy="134.5" r="10" fill="#0B0B0D"/><circle cx="79.0" cy="134.5" r="10" fill="#0B0B0D"/><circle cx="66.0" cy="112.0" r="10" fill="#0B0B0D"/><circle cx="79.0" cy="89.5" r="10" fill="#0B0B0D"/><circle cx="105.0" cy="89.5" r="10" fill="#0B0B0D"/><circle cx="92" cy="112" r="7" fill="#0B0B0D"/>
+<path d="M122,150 Q162,182 112,222" stroke="#0B0B0D" stroke-width="14" fill="none"/>
+</svg>
